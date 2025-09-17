@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Giao Dịch DC7 - Hướng Dẫn Step By Step</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background-color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+        }
+
+        nav li {
+            margin: 0 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 0.5rem;
+        }
+
+        .section h3 {
+            color: #374151;
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .section h4 {
+            color: #475569;
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .step-box {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .step-number {
+            background: #1e3a8a;
+            color: white;
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .process-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+
+        .process-table th,
+        .process-table td {
+            border: 1px solid #d1d5db;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .process-table th {
+            background: #1e3a8a;
+            color: white;
+            font-weight: 600;
+        }
+
+        .process-table tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .checklist {
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .checklist h4 {
+            color: #059669;
+            margin-bottom: 0.5rem;
+        }
+
+        .checklist ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-right: 0.5rem;
+            transform: scale(1.2);
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .warning-box h4 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-box {
+            background: #dcfce7;
+            border: 1px solid #22c55e;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #22c55e;
+        }
+
+        .success-box h4 {
+            color: #166534;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .timeframe-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .journal-form {
+            background: #f8fafc;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .improvement-tracker {
+            background: #fef7ff;
+            border: 1px solid #c084fc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .improvement-tracker h4 {
+            color: #7c3aed;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .button {
+            background: #1e3a8a;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .button:hover {
+            background: #1e40af;
+        }
+
+        .button.secondary {
+            background: #6b7280;
+        }
+
+        .button.secondary:hover {
+            background: #4b5563;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>HỆ THỐNG GIAO DỊCH DC7</h1>
+            <p>Hướng Dẫn Step-by-Step Cho Trader Chuyên Nghiệp</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#overview" class="active">Tổng Quan</a></li>
+                <li><a href="#preparation">Chuẩn Bị</a></li>
+                <li><a href="#analysis">Phân Tích</a></li>
+                <li><a href="#entry">Timing Entry</a></li>
+                <li><a href="#management">Quản Lý</a></li>
+                <li><a href="#improvement">Cải Tiến</a></li>
+                <li><a href="#journal">Nhật Ký</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- TỔNG QUAN -->
+            <section id="overview" class="section">
+                <h2>🎯 Tổng Quan Hệ Thống DC7</h2>
+                
+                <div class="success-box">
+                    <h4>Mục Tiêu Hệ Thống</h4>
+                    <p>Biến giao dịch từ việc "đoán" thành việc "thực hiện quy trình" có thể đo lường và cải tiến liên tục.</p>
+                </div>
+
+                <h3>4 Quy Trình Chính</h3>
+                <table class="process-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Quy Trình</th>
+                            <th>Kết Quả Cần Đạt</th>
+                            <th>Thời Gian</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Phân Tích Chart</strong></td>
+                            <td>Xác định vùng giao dịch hợp lệ + Lập kế hoạch trade cụ thể (vùng + hướng)</td>
+                            <td>10-15 phút</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Timing Entry</strong></td>
+                            <td>Điều kiện vào lệnh đủ + Vào được lệnh có cam kết</td>
+                            <td>2-5 phút</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Quản Lý Lệnh</strong></td>
+                            <td>Tối thiểu rủi ro + Giữ được lợi nhuận tối đa</td>
+                            <td>Trong suốt lệnh</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Cải Tiến Hiệu Quả</strong></td>
+                            <td>Review + Đánh giá số liệu + Phương án cải tiến cụ thể</td>
+                            <td>5-10 phút/lệnh</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- CHUẨN BỊ -->
+            <section id="preparation" class="section">
+                <h2>🛠️ Bước 1: Chuẩn Bị Giao Dịch</h2>
+
+                <h3>1.1 Unlearn - Gỡ Bỏ Niềm Tin Cũ</h3>
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <strong>Nhận diện niềm tin cũ</strong>
+                    <p>Viết ra giấy: "Tôi đang tin điều gì về trading?"</p>
+                    <ul>
+                        <li>• Tôi tin rằng càng giao dịch nhiều thì càng dễ thắng</li>
+                        <li>• Tôi tin rằng không cần stoploss, chỉ cần gồng là giá sẽ quay lại</li>
+                        <li>• Tôi tin rằng chỉ một indicator nào đó sẽ giúp tôi bất bại</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <strong>Thử thách và phá vỡ</strong>
+                    <p>Tự hỏi: "Niềm tin này đã giúp tôi tiến bộ, hay chỉ khiến tôi mất tiền?"</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <strong>Thay thế bằng nguyên tắc mới</strong>
+                    <ul>
+                        <li>• Thay "không cần stoploss" → "luôn đặt stoploss để bảo vệ vốn"</li>
+                        <li>• Thay "phải vào thật nhiều lệnh" → "ít nhưng chất lượng mới bền vững"</li>
+                        <li>• Thay "indicator là chân lý" → "hiểu bản chất thị trường quan trọng hơn"</li>
+                    </ul>
+                </div>
+
+                <h3>1.2 Xác Định Những Gì Kiểm Soát Được</h3>
+                <div class="checklist">
+                    <h4>✅ Kiểm soát được hoàn toàn:</h4>
+                    <ul>
+                        <li><input type="checkbox"> Khối lượng giao dịch mỗi lệnh</li>
+                        <li><input type="checkbox"> Mức thua lỗ tối đa 1 lệnh (Risk per trade)</li>
+                        <li><input type="checkbox"> Điểm đặt Stop Loss</li>
+                        <li><input type="checkbox"> Quyền dời Stop Loss</li>
+                        <li><input type="checkbox"> Quyền thoát lệnh</li>
+                        <li><input type="checkbox"> Mức thua lỗ tối đa trong 1 ngày</li>
+                        <li><input type="checkbox"> Tài sản giao dịch (cặp tiền phù hợp)</li>
+                        <li><input type="checkbox"> Sàn giao dịch uy tín</li>
+                        <li><input type="checkbox"> Giờ giao dịch và kế hoạch khung giờ</li>
+                        <li><input type="checkbox"> Điều kiện vào lệnh và bài đánh</li>
+                        <li><input type="checkbox"> Quyền không giao dịch khi chưa đủ điều kiện</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Không kiểm soát được:</h4>
+                    <ul>
+                        <li>• Đường giá sẽ chạy thế nào</li>
+                        <li>• Tin tức và thời điểm impact của tin</li>
+                        <li>• Market Maker sẽ thao túng như thế nào</li>
+                    </ul>
+                </div>
+
+                <h3>1.3 Chọn Timeframe Phù Hợp</h3>
+                <div class="timeframe-grid">
+                    <div class="timeframe-card">
+                        <h4>Trader Mới</h4>
+                        <p><strong>M15</strong> (Main)</p>
+                        <p>HTF: H4 | LTF: M5</p>
+                        <small>~1000 lệnh/năm để học</small>
+                    </div>
+                    <div class="timeframe-card">
+                        <h4>Có Kinh Nghiệm</h4>
+                        <p><strong>H1</strong> (Main)</p>
+                        <p>HTF: H4 | LTF: M15</p>
+                        <small>~300 lệnh/năm</small>
+                    </div>
+                    <div class="timeframe-card">
+                        <h4>Chuyên Nghiệp</h4>
+                        <p><strong>H4</strong> (Main)</p>
+                        <p>HTF: Daily | LTF: H1</p>
+                        <small>~100 lệnh/năm</small>
+                    </div>
+                </div>
+
+                <table class="process-table">
+                    <thead>
+                        <tr>
+                            <th>Main Timeframe (MTF)</th>
+                            <th>Higher Timeframe (HTF)</th>
+                            <th>Lower Timeframe (LTF)</th>
+                            <th>Mục Đích HTF</th>
+                            <th>Mục Đích LTF</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>M5</td>
+                            <td>H1, Daily</td>
+                            <td>M1</td>
+                            <td>Phân tích xu hướng tổng thể</td>
+                            <td>Tối ưu điểm entry</td>
+                        </tr>
+                        <tr>
+                            <td>M15</td>
+                            <td>H4, Daily</td>
+                            <td>M5</td>
+                            <td>Phân tích xu hướng tổng thể</td>
+                            <td>Tối ưu điểm entry</td>
+                        </tr>
+                        <tr>
+                            <td>H1</td>
+                            <td>H4, Daily</td>
+                            <td>M15</td>
+                            <td>Phân tích xu hướng tổng thể</td>
+                            <td>Tối ưu điểm entry</td>
+                        </tr>
+                        <tr>
+                            <td>H4</td>
+                            <td>Daily, Weekly</td>
+                            <td>H1</td>
+                            <td>Phân tích xu hướng tổng thể</td>
+                            <td>Tối ưu điểm entry</td>
+                        </tr>
+                        <tr>
+                            <td>Daily</td>
+                            <td>Weekly, Monthly</td>
+                            <td>H4</td>
+                            <td>Phân tích xu hướng tổng thể</td>
+                            <td>Tối ưu điểm entry</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- PHÂN TÍCH -->
+            <section id="analysis" class="section">
+                <h2>📊 Bước 2: Quy Trình Phân Tích Chart</h2>
+
+                <h3>2.1 Phân Tích Giai Đoạn Sóng Đẩy</h3>
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <strong>Xác định giai đoạn sóng hiện tại</strong>
+                    <ul>
+                        <li><strong>Giai đoạn 1 - Đẩy hợp lệ:</strong> Sóng tăng + Volume đồng thuận tăng → Chờ BUY</li>
+                        <li><strong>Giai đoạn 2 - Đẩy kiệt sức:</strong> Sóng tăng + Volume giảm → Chuẩn bị SELL</li>
+                    </ul>
+                </div>
+
+                <h3>2.2 Cấu Trúc ABCD by DC7</h3>
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <strong>Xác định cấu trúc ABCD</strong>
+                    <ul>
+                        <li><strong>A:</strong> Đỉnh của sóng đẩy trước</li>
+                        <li><strong>B:</strong> Điểm retest thành công vùng đẩy của sóng A</li>
+                        <li><strong>C:</strong> Điểm tiếp cận lại vùng đỉnh A</li>
+                        <li><strong>D:</strong> Điểm break thành công tạo đỉnh mới</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <strong>Cấu trúc ABCD-Dfail</strong>
+                    <p><strong>Dfail:</strong> Tại D hình thành Fail Breakout → Giá quay lại trong range AC</p>
+                    <p><strong>Target:</strong> Giá sẽ tiếp cận lại vùng đẩy cực trị của sóng A</p>
+                </div>
+
+                <h3>2.3 Xác Định Key Level bằng Volume Profile</h3>
+                <div class="step-box">
+                    <div class="step-number">4</div>
+                    <strong>Phân tích thanh khoản</strong>
+                    <ul>
+                        <li>• Tìm vùng có volume cao (vùng quan tâm)</li>
+                        <li>• Xác định vùng có volume thấp (vùng hút giá)</li>
+                        <li>• Đánh dấu POC (Point of Control)</li>
+                    </ul>
+                </div>
+
+                <h3>2.4 Kế Hoạch Giao Dịch Cụ Thể</h3>
+                <div class="success-box">
+                    <h4>✅ Kết quả phải có sau phân tích:</h4>
+                    <table class="process-table">
+                        <thead>
+                            <tr>
+                                <th>Thông Tin</th>
+                                <th>Kết Quả Cần Xác Định</th>
+                                <th>Ví Dụ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Vùng Trade</strong></td>
+                                <td>Vùng giao dịch hợp lệ (support/resistance)</td>
+                                <td>EURUSD: 1.0850 - 1.0880</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hướng Trade</strong></td>
+                                <td>Long/Short với lý do cụ thể</td>
+                                <td>LONG: Retest vùng đẩy thành công</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Entry Zone</strong></td>
+                                <td>Vùng vào lệnh chi tiết</td>
+                                <td>1.0860 - 1.0870</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stop Loss</strong></td>
+                                <td>Điểm cắt lỗ logic</td>
+                                <td>1.0840 (dưới vùng support)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Take Profit</strong></td>
+                                <td>Target 1 và Target 2</td>
+                                <td>TP1: 1.0920 | TP2: 1.0980</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Risk/Reward</strong></td>
+                                <td>Tỷ lệ R:R tối thiểu 1:2</td>
+                                <td>R:R = 1:3 (20 pips risk : 60 pips reward)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Không được vào lệnh nếu:</h4>
+                    <ul>
+                        <li>• Không xác định được rõ vùng trade</li>
+                        <li>• R:R < 1:2</li>
+                        <li>• Không có kế hoạch cắt lỗ rõ ràng</li>
+                        <li>• Setup không thuộc bài đánh đã học</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- TIMING ENTRY -->
+            <section id="entry" class="section">
+                <h2>⚡ Bước 3: Quy Trình Timing Entry</h2>
+
+                <h3>3.1 Tư Duy Bài Đánh</h3>
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <strong>Vị trí đánh trong cấu trúc ABCD</strong>
+                    <ul>
+                        <li><strong>Đánh tại B:</strong> Setup A++ - An toàn nhất, tỷ lệ reward cao nhất</li>
+                        <li><strong>Đánh tại D:</strong> Setup A+ - Khi có Dfail</li>
+                        <li><strong>KHÔNG đánh tại C:</strong> Rủi ro cao, tỷ lệ thắng thấp</li>
+                    </ul>
+                </div>
+
+                <h3>3.2 4 Điều Kiện Tín Hiệu Bắt Buộc</h3>
+                <div class="checklist">
+                    <h4>✅ Checklist trước khi vào lệnh:</h4>
+                    <ul>
+                        <li><input type="checkbox"> <strong>[1] Kiệt sức:</strong> Volume giảm trong đợt đẩy cuối</li>
+                        <li><input type="checkbox"> <strong>[2] Lấy thanh khoản:</strong> Sweep liquidity trước đảo chiều</li>
+                        <li><input type="checkbox"> <strong>[3] Đóng nến đảo chiều:</strong> Nến fill đâm thanh khoản + đóng đảo chiều</li>
+                        <li><input type="checkbox"> <strong>[4] Volume đối lập:</strong> Volume tăng theo hướng mới</li>
+                    </ul>
+                </div>
+
+                <h3>3.3 Setup Entry Chi Tiết</h3>
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <strong>Setup A++: NoSD Bar Pair</strong>
+                    <ul>
+                        <li>• Tìm cặp nến NoSD (No Supply/Demand)</li>
+                        <li>• Nến 1: Đâm thanh khoản với volume cao</li>
+                        <li>• Nến 2: Đóng đảo chiều với volume xác nhận</li>
+                        <li>• Entry: Break nến 2 theo hướng đảo chiều</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <strong>Setup A+: SFP Confirmation</strong>
+                    <ul>
+                        <li>• SFP (Swing Failure Pattern) tại key level</li>
+                        <li>• Fake breakout + immediate reversal</li>
+                        <li>• Volume confirmation cho reversal</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">4</div>
+                    <strong>Setup A: Break Bobvolman</strong>
+                    <ul>
+                        <li>• Trading range formation</li>
+                        <li>• Break trendline + EMA18</li>
+                        <li>• Pullback sau break để entry</li>
+                    </ul>
+                </div>
+
+                <h3>3.4 Vào Lệnh Có Cam Kết</h3>
+                <div class="success-box">
+                    <h4>✅ Cam kết nghĩa là:</h4>
+                    <ul>
+                        <li>• Chỉ vào lệnh khi đủ 4 điều kiện</li>
+                        <li>• Đặt SL ngay khi entry</li>
+                        <li>• Tuân thủ khối lượng đã định</li>
+                        <li>• Không thay đổi kế hoạch vì cảm xúc</li>
+                        <li>• Quản lý lệnh theo quy trình</li>
+                        <li>• Review sau mỗi lệnh</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ KHÔNG vào lệnh khi:</h4>
+                    <ul>
+                        <li>• Thiếu bất kỳ điều kiện nào trong 4 điều kiện</li>
+                        <li>• Cảm xúc không ổn định (FOMO, Revenge)</li>
+                        <li>• Không có thời gian theo dõi lệnh</li>
+                        <li>• Đã thua quá mức loss trong ngày</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- QUẢN LÝ LỆNH -->
+            <section id="management" class="section">
+                <h2>⚖️ Bước 4: Quy Trình Quản Lý Lệnh</h2>
+
+                <h3>4.1 Quản Lý Theo Giai Đoạn</h3>
+                <table class="process-table">
+                    <thead>
+                        <tr>
+                            <th>Giai Đoạn</th>
+                            <th>Điều Kiện</th>
+                            <th>Hành Động Cụ Thể</th>
+                            <th>Mục Đích</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Initial Setup</strong></td>
+                            <td>Vừa entry</td>
+                            <td>• Đặt SL ban đầu<br>• Xác định TP1, TP2<br>• Set alert</td>
+                            <td>Bảo vệ vốn</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Đạt 1R</strong></td>
+                            <td>Lợi nhuận = 1 × Risk</td>
+                            <td>• Theo dõi sát<br>• Cân nhắc chốt 1/3 position</td>
+                            <td>Đảm bảo có lời</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Đạt 2R</strong></td>
+                            <td>Lợi nhuận = 2 × Risk</td>
+                            <td>• Chốt 1/2 position<br>• Dời SL = Entry (BE)</td>
+                            <td>Lock profit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Đạt 3R+</strong></td>
+                            <td>Lợi nhuận = 3+ × Risk</td>
+                            <td>• Kích hoạt Trailing Stop<br>• Distance = 1.5R</td>
+                            <td>Tối ưu lợi nhuận</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>4.2 Ba Phương Pháp Quản Lý</h3>
+                
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <strong>Phương Pháp BE + Trailing Stop</strong>
+                    <p><strong>Nguyên tắc:</strong> Dời SL về BE khi đạt 2R, sau đó trailing stop</p>
+                    <p><strong>Ưu điểm:</strong> An toàn tuyệt đối cho vốn</p>
+                    <p><strong>Nhược điểm:</strong> Hay bị quét BE khi market rung lắc</p>
+                    <p><strong>Phù hợp:</strong> Trader ưu tiên bảo vệ vốn</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <strong>Phương Pháp Scaling Out</strong>
+                    <p><strong>Ví dụ với 1.0 lot:</strong></p>
+                    <ul>
+                        <li>• Chốt 0.3 lot ở R=2 (đảm bảo lợi nhuận)</li>
+                        <li>• Chốt 0.3 lot ở R=3 (gia tăng thành quả)</li>
+                        <li>• Giữ 0.4 lot cuối, trailing stop từ R=4</li>
+                    </ul>
+                    <p><strong>Ưu điểm:</strong> Cân bằng an toàn và tham vong</p>
+                    <p><strong>Phù hợp:</strong> Trader có kinh nghiệm</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <strong>Phương Pháp Kết Hợp</strong>
+                    <ul>
+                        <li>• Dời SL = BE khi đạt 2R (bảo vệ vốn)</li>
+                        <li>• Scaling out theo giai đoạn</li>
+                        <li>• Trailing stop cho phần cuối cùng</li>
+                    </ul>
+                    <p><strong>Phù hợp:</strong> Trader chuyên nghiệp</p>
+                </div>
+
+                <h3>4.3 Checklist Quản Lý Lệnh</h3>
+                <div class="checklist">
+                    <h4>✅ Trong quá trình giữ lệnh:</h4>
+                    <ul>
+                        <li><input type="checkbox"> Theo dõi price action tại các level quan trọng</li>
+                        <li><input type="checkbox"> Kiểm tra volume confirmation</li>
+                        <li><input type="checkbox"> Dời SL theo kế hoạch</li>
+                        <li><input type="checkbox"> Không thay đổi target vì cảm xúc</li>
+                        <li><input type="checkbox"> Ghi chú diễn biến trong nhật ký</li>
+                        <li><input type="checkbox"> Chuẩn bị tâm lý cho mọi kịch bản</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- CẢI TIẾN -->
+            <section id="improvement" class="section">
+                <h2>📈 Bước 5: Quy Trình Cải Tiến Hiệu Quả</h2>
+
+                <h3>5.1 Cải Tiến Từng Lệnh</h3>
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <strong>3 Câu Hỏi Then Chốt Sau Mỗi Lệnh</strong>
+                    <ul>
+                        <li>• Tôi đã vào lệnh có cam kết hay chưa?</li>
+                        <li>• Tôi đã vào đúng bài trade mà mình chuẩn bị hay chưa?</li>
+                        <li>• Tôi có tuân thủ đầy đủ nguyên tắc vào lệnh, khối lượng, SL và quản lý không?</li>
+                    </ul>
+                </div>
+
+                <h3>5.2 Đánh Giá Chi Tiết Theo Nhiều Góc Độ</h3>
+                
+                <h4>5.2.1 Đánh Giá Theo Tuần</h4>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="weekly-trades">0</div>
+                        <div class="stat-label">Tổng số lệnh</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="weekly-winrate">0%</div>
+                        <div class="stat-label">Win Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="weekly-pnl">$0</div>
+                        <div class="stat-label">Tổng P&L</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avg-pnl">$0</div>
+                        <div class="stat-label">P&L TB/Lệnh</div>
+                    </div>
+                </div>
+
+                <h4>5.2.2 Đánh Giá Theo Setup</h4>
+                <table class="process-table">
+                    <thead>
+                        <tr>
+                            <th>Setup</th>
+                            <th>Số Lệnh</th>
+                            <th>Win Rate</th>
+                            <th>Avg R</th>
+                            <th>Tổng P&L</th>
+                            <th>Đánh Giá</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Setup A++</td>
+                            <td>12</td>
+                            <td>75%</td>
+                            <td>+2.3R</td>
+                            <td>+27.6R</td>
+                            <td class="text-green">Tốt</td>
+                        </tr>
+                        <tr>
+                            <td>Setup A+</td>
+                            <td>8</td>
+                            <td>62%</td>
+                            <td>+1.8R</td>
+                            <td>+14.4R</td>
+                            <td class="text-yellow">Trung bình</td>
+                        </tr>
+                        <tr>
+                            <td>Setup A</td>
+                            <td>5</td>
+                            <td>40%</td>
+                            <td>-0.5R</td>
+                            <td>-2.5R</td>
+                            <td class="text-red">Cần cải tiến</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>5.2.3 Đánh Giá Theo Tài Sản</h4>
+                <table class="process-table">
+                    <thead>
+                        <tr>
+                            <th>Cặp Tiền</th>
+                            <th>Số Lệnh</th>
+                            <th>Win Rate</th>
+                            <th>Avg P&L</th>
+                            <th>Best Time</th>
+                            <th>Ghi Chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>EURUSD</td>
+                            <td>15</td>
+                            <td>70%</td>
+                            <td>+$450</td>
+                            <td>London</td>
+                            <td>Hiệu quả cao</td>
+                        </tr>
+                        <tr>
+                            <td>GBPUSD</td>
+                            <td>8</td>
+                            <td>50%</td>
+                            <td>+$120</td>
+                            <td>NY</td>
+                            <td>Cần thận trọng</td>
+                        </tr>
+                        <tr>
+                            <td>USDJPY</td>
+                            <td>7</td>
+                            <td>85%</td>
+                            <td>+$380</td>
+                            <td>Tokyo</td>
+                            <td>Tốt nhất</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>5.2.4 Đánh Giá Theo Khung Giờ</h4>
+                <table class="process-table">
+                    <thead>
+                        <tr>
+                            <th>Session</th>
+                            <th>Thời Gian</th>
+                            <th>Số Lệnh</th>
+                            <th>Win Rate</th>
+                            <th>Avg P&L</th>
+                            <th>Đặc Điểm</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tokyo</td>
+                            <td>00:00-09:00 GMT</td>
+                            <td>8</td>
+                            <td>75%</td>
+                            <td>+$35</td>
+                            <td>Ít volatile, setup rõ</td>
+                        </tr>
+                        <tr>
+                            <td>London</td>
+                            <td>08:00-17:00 GMT</td>
+                            <td>18</td>
+                            <td>65%</td>
+                            <td>+$55</td>
+                            <td>Volume cao, breakout tốt</td>
+                        </tr>
+                        <tr>
+                            <td>New York</td>
+                            <td>13:00-22:00 GMT</td>
+                            <td>12</td>
+                            <td>58%</td>
+                            <td>+$42</td>
+                            <td>Volatile cao, cần thận trọng</td>
+                        </tr>
+                        <tr>
+                            <td>Overlap</td>
+                            <td>13:00-17:00 GMT</td>
+                            <td>15</td>
+                            <td>80%</td>
+                            <td>+$75</td>
+                            <td>Tốt nhất cho scalping</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>5.3 Kế Hoạch Cải Tiến Cụ Thể</h3>
+                <div class="improvement-tracker">
+                    <h4>📋 Tracker Cải Tiến Tuần Này</h4>
+                    <table class="process-table">
+                        <thead>
+                            <tr>
+                                <th>Vấn Đề Phát Hiện</th>
+                                <th>Root Cause</th>
+                                <th>Action Plan</th>
+                                <th>Deadline</th>
+                                <th>Đo Lường</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Setup A có win rate thấp (40%)</td>
+                                <td>Entry quá sớm, chưa đợi confirmation</td>
+                                <td>Thêm điều kiện volume confirmation</td>
+                                <td>Tuần sau</td>
+                                <td>Win rate > 60%</td>
+                            </tr>
+                            <tr>
+                                <td>GBPUSD có P&L thấp</td>
+                                <td>Spread cao vào giờ châu Á</td>
+                                <td>Chỉ trade GBPUSD giờ London/NY</td>
+                                <td>Ngay</td>
+                                <td>Avg P&L > +$300</td>
+                            </tr>
+                            <tr>
+                                <td>Trailing stop bị quét nhiều</td>
+                                <td>Distance quá gần</td>
+                                <td>Tăng trailing distance từ 1.5R → 2R</td>
+                                <td>3 ngày</td>
+                                <td>Giảm 50% lệnh bị quét</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>5.4 Đánh Giá Hệ Số Quan Trọng</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">68%</div>
+                        <div class="stat-label">Win Rate Tổng</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1.85</div>
+                        <div class="stat-label">Sharpe Ratio</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">-$250</div>
+                        <div class="stat-label">Max Daily Loss</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">-8.5%</div>
+                        <div class="stat-label">Max Drawdown</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">+2.3R</div>
+                        <div class="stat-label">Avg R per Trade</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">+15.8%</div>
+                        <div class="stat-label">Monthly Return</div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>🎯 Mục Tiêu Cải Tiến</h4>
+                    <ul>
+                        <li><strong>Win Rate:</strong> 68% → 75% (cải thiện setup A)</li>
+                        <li><strong>Sharpe Ratio:</strong> 1.85 → 2.0+ (giảm volatility)</li>
+                        <li><strong>Max Drawdown:</strong> -8.5% → -5% (quản lý rủi ro tốt hơn)</li>
+                        <li><strong>Avg R per Trade:</strong> +2.3R → +2.8R (hold lâu hơn)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- NHẬT KÝ -->
+            <section id="journal" class="section">
+                <h2>📝 Nhật Ký Giao Dịch DC7</h2>
+
+                <div class="success-box">
+                    <h4>💡 Tại sao cần nhật ký giao dịch?</h4>
+                    <p>Nhật ký giao dịch là <strong>gốc rễ để cải tiến hiệu quả trade</strong>. Mỗi trader cần ghi thật chi tiết bài trade của mình, và đánh giá mình có giao dịch đúng bài trade hay không.</p>
+                </div>
+
+                <div class="journal-form">
+                    <h3>📒 NHẬT KÝ GIAO DỊCH</h3>
+                    
+                    <h4>THÔNG TIN CƠ BẢN</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ngày giao dịch:</label>
+                            <input type="date" id="trade-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Cặp giao dịch / Sản phẩm:</label>
+                            <input type="text" id="symbol" placeholder="EURUSD">
+                        </div>
+                        <div class="form-group">
+                            <label>Khung thời gian:</label>
+                            <select id="timeframe">
+                                <option>M15</option>
+                                <option>H1</option>
+                                <option>H4</option>
+                                <option>D1</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Setup / Bài trade sử dụng:</label>
+                            <select id="setup">
+                                <option>Setup A++</option>
+                                <option>Setup A+</option>
+                                <option>Setup A</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Điểm vào lệnh (Entry):</label>
+                            <input type="number" step="0.00001" id="entry">
+                        </div>
+                        <div class="form-group">
+                            <label>Stop Loss:</label>
+                            <input type="number" step="0.00001" id="sl">
+                        </div>
+                        <div class="form-group">
+                            <label>Take Profit:</label>
+                            <input type="number" step="0.00001" id="tp">
+                        </div>
+                        <div class="form-group">
+                            <label>Khối lượng giao dịch:</label>
+                            <input type="number" step="0.01" id="volume">
+                        </div>
+                    </div>
+
+                    <h4>CAM KẾT TRƯỚC KHI VÀO LỆNH</h4>
+                    <div class="checklist">
+                        <ul>
+                            <li><input type="checkbox" id="commit1"> Tôi đã vào lệnh có cam kết chưa?</li>
+                            <li><input type="checkbox" id="commit2"> Tôi đã vào đúng bài trade chưa?</li>
+                            <li><input type="checkbox" id="commit3"> Tôi có tuân thủ đủ các điều kiện vào lệnh không?</li>
+                        </ul>
+                        <div class="form-group">
+                            <label>Tình trạng cảm xúc trước khi vào lệnh:</label>
+                            <textarea id="emotion-before" rows="2" placeholder="Bình tĩnh, tự tin, hoặc có lo lắng gì không..."></textarea>
+                        </div>
+                    </div>
+
+                    <h4>QUẢN LÝ LỆNH</h4>
+                    <div class="checklist">
+                        <ul>
+                            <li><input type="checkbox" id="mgmt1"> Đặt Stop Loss và giữ kỷ luật</li>
+                            <li><input type="checkbox" id="mgmt2"> Kiểm soát điểm hòa vốn (BE)</li>
+                            <li><input type="checkbox" id="mgmt3"> Điều chỉnh Trailing Stop</li>
+                        </ul>
+                        <div class="form-group">
+                            <label>Ghi chú trong quá trình quản lý lệnh:</label>
+                            <textarea id="mgmt-notes" rows="2" placeholder="Dời SL lúc nào, lý do gì, cảm xúc ra sao..."></textarea>
+                        </div>
+                    </div>
+
+                    <h4>KẾT QUẢ GIAO DỊCH</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kết quả:</label>
+                            <div>
+                                <input type="radio" name="result" value="win" id="win"> <label for="win">Thắng</label>
+                                <input type="radio" name="result" value="loss" id="loss"> <label for="loss">Thua</label>
+                                <input type="radio" name="result" value="be" id="be"> <label for="be">Hòa</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Số pip / điểm đạt được:</label>
+                            <input type="number" id="pips">
+                        </div>
+                        <div class="form-group">
+                            <label>Tỷ lệ R/R:</label>
+                            <input type="text" id="rr" placeholder="1:2.5">
+                        </div>
+                        <div class="form-group">
+                            <label>P&L ($):</label>
+                            <input type="number" step="0.01" id="pnl">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cảm xúc sau khi đóng lệnh:</label>
+                        <textarea id="emotion-after" rows="2" placeholder="Hài lòng, thất vọng, học được gì..."></textarea>
+                    </div>
+
+                    <h4>REVIEW & CẢI TIẾN</h4>
+                    <div class="form-group">
+                        <label>1. Tôi đã giữ cam kết giao dịch chưa?</label>
+                        <textarea id="review1" rows="2" placeholder="Có tuân thủ setup không? Có thay đổi kế hoạch giữa chừng không?"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>2. Tôi đã vào đúng bài trade chưa?</label>
+                        <textarea id="review2" rows="2" placeholder="Setup có đúng không? 4 điều kiện có đủ không?"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>3. Sai sót chính (nếu có):</label>
+                        <textarea id="review3" rows="2" placeholder="Entry sớm, SL quá gần, không đợi confirmation..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>4. Giải pháp khắc phục cho lần tới:</label>
+                        <textarea id="review4" rows="2" placeholder="Cụ thể sẽ làm gì để tránh lặp lại lỗi..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>5. Bài học rút ra:</label>
+                        <textarea id="review5" rows="2" placeholder="Insight quan trọng nhất từ lệnh này..."></textarea>
+                    </div>
+
+                    <h4>HÌNH MINH HỌA GIAO DỊCH</h4>
+                    <div class="form-group">
+                        <label>Chèn hoặc dán ảnh chart Entry / Quản lý lệnh / Exit tại đây:</label>
+                        <textarea rows="3" placeholder="Link ảnh hoặc mô tả chart setup..."></textarea>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="button" class="button" onclick="saveJournal()">💾 Lưu Nhật Ký</button>
+                        <button type="button" class="button secondary" onclick="printJournal()">🖨️ In Nhật Ký</button>
+                        <button type="button" class="button secondary" onclick="exportJournal()">📤 Export Excel</button>
+                    </div>
+                </div>
+
+                <h3>📊 Mẫu Báo Cáo Tuần</h3>
+                <table class="process-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Ngày</th>
+                            <th>Cặp tiền</th>
+                            <th>Setup</th>
+                            <th>R/R</th>
+                            <th>Kết quả</th>
+                            <th>P&L (R)</th>
+                            <th>P&L ($)</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><input type="date" style="width:120px;"></td>
+                            <td><input type="text" style="width:80px;" placeholder="EURUSD"></td>
+                            <td><select style="width:80px;"><option>A++</option><option>A+</option><option>A</option></select></td>
+                            <td><input type="text" style="width:60px;" placeholder="1:3"></td>
+                            <td><select style="width:70px;"><option>Win</option><option>Loss</option><option>BE</option></select></td>
+                            <td><input type="number" style="width:60px;" step="0.1"></td>
+                            <td><input type="number" style="width:80px;" step="0.01"></td>
+                            <td><input type="text" style="width:150px;" placeholder="Lý do thắng/thua"></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><input type="date" style="width:120px;"></td>
+                            <td><input type="text" style="width:80px;"></td>
+                            <td><select style="width:80px;"><option>A++</option><option>A+</option><option>A</option></select></td>
+                            <td><input type="text" style="width:60px;"></td>
+                            <td><select style="width:70px;"><option>Win</option><option>Loss</option><option>BE</option></select></td>
+                            <td><input type="number" style="width:60px;" step="0.1"></td>
+                            <td><input type="number" style="width:80px;" step="0.01"></td>
+                            <td><input type="text" style="width:150px;"></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><input type="date" style="width:120px;"></td>
+                            <td><input type="text" style="width:80px;"></td>
+                            <td><select style="width:80px;"><option>A++</option><option>A+</option><option>A</option></select></td>
+                            <td><input type="text" style="width:60px;"></td>
+                            <td><select style="width:70px;"><option>Win</option><option>Loss</option><option>BE</option></select></td>
+                            <td><input type="number" style="width:60px;" step="0.1"></td>
+                            <td><input type="number" style="width:80px;" step="0.01"></td>
+                            <td><input type="text" style="width:150px;"></td>
+                        </tr>
+                        <tr style="background: #f3f4f6; font-weight: bold;">
+                            <td>TỔNG</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Win Rate: <span id="total-winrate">0%</span></td>
+                            <td><span id="total-r">0R</span></td>
+                            <td>$<span id="total-pnl">0</span></td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Smooth scrolling navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Update active nav
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Journal functions
+        function saveJournal() {
+            // Collect all form data
+            const journalData = {
+                date: document.getElementById('trade-date').value,
+                symbol: document.getElementById('symbol').value,
+                timeframe: document.getElementById('timeframe').value,
+                setup: document.getElementById('setup').value,
+                entry: document.getElementById('entry').value,
+                sl: document.getElementById('sl').value,
+                tp: document.getElementById('tp').value,
+                volume: document.getElementById('volume').value,
+                // ... collect all other fields
+            };
+
+            // Save to localStorage (in real app, send to backend)
+            const journals = JSON.parse(localStorage.getItem('dc7_journals') || '[]');
+            journals.push({
+                ...journalData,
+                id: Date.now(),
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('dc7_journals', JSON.stringify(journals));
+            
+            alert('✅ Nhật ký đã được lưu!');
+        }
+
+        function printJournal() {
+            window.print();
+        }
+
+        function exportJournal() {
+            // In real app, generate Excel file
+            alert('📤 Tính năng export Excel sẽ được phát triển sau!');
+        }
+
+        // Initialize some sample data for demonstration
+        window.addEventListener('load', function() {
+            // Set today's date
+            document.getElementById('trade-date').value = new Date().toISOString().split('T')[0];
+            
+            // Update some stats
+            document.getElementById('weekly-trades').textContent = '25';
+            document.getElementById('weekly-winrate').textContent = '68%';
+            document.getElementById('weekly-pnl').textContent = '+$1,250';
+            document.getElementById('avg-pnl').textContent = '+$50';
+        });
+    </script>
+</body>
+</html>
